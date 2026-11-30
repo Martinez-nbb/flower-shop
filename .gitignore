@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+.env
+*.log
+*.tsbuildinfo
+.pytest_cache/
+tests/*_out.txt
+tests/debug_db.py
