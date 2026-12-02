@@ -70,12 +70,12 @@ def list_rows(
     if q and q.strip():
         text_columns = [column for column in columns if column.kind == "text"]
         if text_columns:
+            pattern = like_pattern(q.strip())
             conditions = [
-                f"ru_lower(t.\"{column.name}\") LIKE ru_lower(:pattern) ESCAPE '\\'"
+                f"ru_lower(t.\"{column.name}\") LIKE ru_lower('{pattern}') ESCAPE '\\'"
                 for column in text_columns
             ]
             where = "WHERE " + " OR ".join(conditions)
-            params["pattern"] = like_pattern(q.strip())
 
     sql = f"""
         SELECT {select_list}
